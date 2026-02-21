@@ -8,7 +8,7 @@ export class MemoreyDatastore implements Datastore {
   private comments: Comment[] = [];
 
   // posts
-  getPosts(): Post[] | undefined {
+  getPosts(): Post[] {
     return this.posts;
   }
   createPost(post: Post): void {

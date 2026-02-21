@@ -1,36 +1,37 @@
-import express from "express";
-import type { Post } from "./types.ts";
-import { db } from "./datastore/index.ts";
+import express, { type ErrorRequestHandler } from "express";
+import { createPost, listPosts } from "./controllers/postsController.ts";
 
 const app = express();
 
 // this to make express handle json data
 app.use(express.json());
 
+// here to get data
+app.get("/posts", listPosts);
+
+// here to send data
+app.post("/posts", createPost);
+
+// middleware
 const requestHandler: express.RequestHandler = (req, res, next) => {
-  console.log(`this is req ${req.method} - and this is res ${req.path}`);
+  console.log(
+    "this is reqquest path",
+    req.path,
+    "and request method",
+    req.method,
+  );
   next();
 };
 
-app.use(requestHandler);
+// gloable handle error
+const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
+  console.log("This the Error", error);
+  return res
+    .status(500)
+    .send("Opps there are uncaught error please contact us ASAP");
+};
 
-// here to get data
-app.get("/posts", (req, res) => {
-  res.send({
-    posts: db.getPosts(),
-  });
-});
-
-// here to send data
-app.post("/posts", (req, res) => {
-  // send data
-
-  const postBody = req.body as Post;
-  db.createPost(postBody);
-
-  // whitout this the request will never finish
-  res.sendStatus(200);
-});
+app.use(requestHandler).use(errorHandler);
 
 // start server
 app.listen(8000);
