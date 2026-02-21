@@ -8,12 +8,12 @@ import type {
   ListPostsRequest,
 } from "../api.ts";
 
-export const listPosts: ExpreeHandler<ListPostsRequest, ListPostsResponse> = (
-  req,
-  res,
-) => {
+export const listPosts: ExpreeHandler<
+  ListPostsRequest,
+  ListPostsResponse
+> = async (req, res) => {
   res.send({
-    posts: db.getPosts(),
+    posts: await db.getPosts(),
   });
 };
 

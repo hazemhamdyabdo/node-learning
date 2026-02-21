@@ -8,19 +8,23 @@ export class MemoreyDatastore implements Datastore {
   private comments: Comment[] = [];
 
   // posts
-  getPosts(): Post[] {
-    return this.posts;
+  async getPosts(): Promise<Post[]> {
+    try {
+      return this.posts;
+    } catch (error) {
+      return Promise.reject(error);
+    }
   }
-  createPost(post: Post): void {
+  async createPost(post: Post): Promise<void> {
     this.posts.push(post);
   }
-  getPost(id: string): Post | undefined {
+  async getPost(id: string): Promise<Post | undefined> {
     const postId = this.posts.find((p) => p.id === id);
     if (postId) {
       return postId;
     }
   }
-  deletePost(id: string): void {
+  async deletePost(id: string): Promise<void> {
     const postInx = this.posts.findIndex((p) => p.id === id);
     if (postInx > -1) {
       this.posts.splice(postInx, 1);
@@ -28,35 +32,35 @@ export class MemoreyDatastore implements Datastore {
   }
 
   // users
-  getUserByEmail(userEmail: string): User | undefined {
+  async getUserByEmail(userEmail: string): Promise<User | undefined> {
     const user = this.users.find((u) => u.email === userEmail);
     if (user) {
       return user;
     }
   }
-  getUserByUserName(UserName: string): User | undefined {
+  async getUserByUserName(UserName: string): Promise<User | undefined> {
     const user = this.users.find((u) => u.email === UserName);
     if (user) {
       return user;
     }
   }
-  createUser(user: User): void {
+  async createUser(user: User): Promise<void> {
     this.users.push(user);
   }
 
   // likes
-  createLike(like: Like): void {
+  async createLike(like: Like): Promise<void> {
     this.likes.push(like);
   }
 
   // comments
-  createComment(comment: Comment): void {
+  async createComment(comment: Comment): Promise<void> {
     this.comments.push(comment);
   }
-  getComments(): Comment[] | undefined {
+  async getComments(): Promise<Comment[] | undefined> {
     return this.comments;
   }
-  deleteComment(id: string): void {
+  async deleteComment(id: string): Promise<void> {
     const commentInx = this.comments.findIndex((c) => c.id === id);
     if (commentInx > -1) {
       this.comments.splice(commentInx, 1);
