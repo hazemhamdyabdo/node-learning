@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import type { Post } from "./types";
+import type { Post, User } from "./types.ts";
 
 // shared
 export type ExpreeHandler<Req, Res> = RequestHandler<
@@ -18,8 +18,24 @@ export interface ListPostsResponse {
 }
 export interface ListPostsRequest {}
 
-// comments APIs
-
 // users APIs
+export type SignUpRequest = Pick<
+  User,
+  "email" | "firstName" | "lastName" | "password" | "userName"
+>;
+
+export type SignUpResponse = {};
+
+export interface SignInRequest {
+  login: string;
+  password: string;
+}
+
+export type SignInResponse = Pick<
+  User,
+  "email" | "firstName" | "lastName" | "userName" | "id"
+>;
+
+// comments APIs
 
 // likes APIs

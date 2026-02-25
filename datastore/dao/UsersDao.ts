@@ -1,4 +1,4 @@
-import type { User } from "../../types";
+import type { User } from "../../types.ts";
 
 export interface UsersDao {
   createUser(user: User): Promise<void>;

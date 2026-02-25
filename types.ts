@@ -4,7 +4,7 @@ export interface User {
   lastName: string;
   userName: string;
   email: string;
-  passsword: string;
+  password: string;
 }
 
 export interface Post {

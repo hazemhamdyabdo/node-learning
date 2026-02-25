@@ -1,5 +1,6 @@
 import express, { type ErrorRequestHandler } from "express";
 import { createPost, listPosts } from "./controllers/postsController.ts";
+import { signInHandler, signUpHandler } from "./controllers/usersController.ts";
 import { initDb } from "./datastore/index.ts";
 
 (async () => {
@@ -14,6 +15,9 @@ import { initDb } from "./datastore/index.ts";
 
   // here to send data
   app.post("/posts", createPost);
+
+  app.post("/signUp", signUpHandler);
+  app.post("/signIn", signInHandler);
 
   // middleware
   const requestHandler: express.RequestHandler = (req, res, next) => {
